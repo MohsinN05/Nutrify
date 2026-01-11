@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrify - Smart Meal Recommendation System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">
+                <span>🥗</span>
+                <div>Nutrify</div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#tech">Technology</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <button class="nav-btn login-btn" onclick="window.location.href='../LoginPage/index.html'">Login</button>
+                <button class="nav-btn signup-btn" onclick="window.location.href='../AccountCreationPage/index.html'">Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Smart Meal Planning <br> <span class="highlight">Made Simple</span></h1>
+            <p>Don't know what to cook? Nutrify scans your pantry and suggests delicious recipes instantly. Powered by smart data and your taste preferences.</p>
+            <div class="cta-buttons">
+                <a href="../AccountCreationPage/index.html" class="btn btn-primary">Start Cooking Free</a>
+                <a href="#how-it-works" class="btn btn-secondary">See How It Works</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-icon i1">🍎</div>
+            <div class="floating-icon i2">🥑</div>
+            <div class="floating-icon i3">🍳</div>
+        </div>
+    </section>
+
+    <section id="features" class="section">
+        <div class="section-header">
+            <h2>Why Choose Nutrify?</h2>
+            <p>Your personal kitchen assistant that saves time and reduces waste.</p>
+        </div>
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🧠</div>
+                <h3>Smart Pantry</h3>
+                <p>Track your ingredients. We auto-categorize items and estimate expiry dates so you don't have to.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>Visual Search</h3>
+                <p>Add items instantly with our visual ingredient search powered by the Spoonacular API.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🥗</div>
+                <h3>Recipe Matching</h3>
+                <p>We find recipes based ONLY on what you have. No more last-minute grocery runs.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📉</div>
+                <h3>Waste Reduction</h3>
+                <p>Prioritize ingredients that are expiring soon. Save money and help the planet.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="section how-it-works">
+        <h2>How It Works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Create Your Kitchen</h3>
+                <p>Sign up and set up your digital household pantry.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Add Ingredients</h3>
+                <p>Search and add items. We pull images and units automatically.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Get Cooking</h3>
+                <p>Generate recipes instantly based on your current stock.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="tech" class="section tech-stack">
+        <h2>Powered By Modern Tech</h2>
+        <p style="text-align: center; margin-bottom: 3rem; color: #666;">We use the latest technologies to ensure a fast and secure experience.</p>
+        
+        <div class="tech-grid">
+            <div class="tech-card">
+                <div class="tech-icon">🟢</div>
+                <h3>Node.js & Express</h3>
+                <p>Fast, scalable backend architecture handling your requests in real-time.</p>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon">🐬</div>
+                <h3>MySQL Database</h3>
+                <p>Robust relational database to securely store your household inventory and user data.</p>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon">🥄</div>
+                <h3>Spoonacular API</h3>
+                <p>The world's smartest food API for ingredient data, images, and recipe generation.</p>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon">⚡</div>
+                <h3>Vanilla JS</h3>
+                <p>Lightweight, high-performance frontend interaction without the bloat.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="cta-section">
+        <h2>Ready to Transform Your Cooking?</h2>
+        <p>Join the smart food movement today.</p>
+        <a href="../AccountCreationPage/index.html" class="btn btn-white">Create Free Account</a>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">🥗 Nutrify</div>
+            <p>&copy; 2025 Nutrify. Built for smarter living.</p>
+        </div>
+    </footer>
+
+    <script src="design.js"></script>
+</body>
+</html>

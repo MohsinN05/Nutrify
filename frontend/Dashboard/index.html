@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Nutrify</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="container">
+            <div class="logo"><span>🥗</span> Nutrify</div>
+            <div class="user-info">
+                <div class="user-avatar" id="navAvatar">U</div>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-layout">
+        <div class="action-sidebar">
+            <button class="btn-add" onclick="openModal()">
+                <span>＋</span>
+                Add Item
+            </button>
+            <button class="btn-recipe" onclick="findRecipes()">
+                <span>👨‍🍳</span>
+                Find Recipes
+            </button>
+        </div>
+
+        <div class="dashboard-card">
+        <div class="dashboard-container">
+            <div id="householdSetup" style="text-align:center; padding:2rem;">
+        <h2 style="margin-bottom:1rem;">Welcome to Nutrify! 👋</h2>
+        <p style="color:#666; margin-bottom:2rem;">To start, join or create a household.</p>
+        <div class="setup-actions">
+            <button class="btn-primary" onclick="createHouse()">Create New Household</button>
+            <button class="btn-primary" style="background:transparent; border:2px solid #667eea; color:#667eea" onclick="joinHouse()">Join Existing</button>
+        </div>
+    </div>
+    </div>
+
+        <div id="mainDashboard">
+            <div style="background:#f8f9fa; padding:1.5rem; border-radius:12px; margin-bottom:1.5rem; border:1px solid #e9ecef;">
+                <h1 id="welcomeHeader" style="margin:0; font-size:1.5rem;">Hello!</h1>
+                <p style="color:#666; margin: 8px 0 0 0; font-size: 1rem;">
+                    <span style="font-weight:bold" id="displayHouseName">Loading...</span> 
+                    <span style="margin: 0 8px; color: #ccc;">|</span>
+                    Code: <span id="displayJoinCode" class="code-box">...</span>
+                </p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-icon">📦</div><div class="stat-data"><h3>Total Items</h3><p id="statTotal">0</p></div></div>
+                <div class="stat-card"><div class="stat-icon" style="color:#c62828; background:#ffebee">⚠️</div><div class="stat-data"><h3>Expiring Soon</h3><p id="statExpiring">0</p></div></div>
+                <div class="stat-card"><div class="stat-icon" style="color:#2e7d32; background:#e8f5e9">🥬</div><div class="stat-data"><h3>Fresh Items</h3><p id="statFresh">0</p></div></div>
+            </div>
+
+            <div id="inventorySection" class="inventory-section">
+                <h3>Current Inventory</h3>
+                <div id="inventoryGrid" class="inventory-grid"></div>
+            </div>
+
+            <div id="recipeSection" class="inventory-section" style="display:none;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
+                    <h3>Matching Recipes</h3>
+                    <button onclick="showInventory()" style="background:transparent; border:none; color:#667eea; cursor:pointer; font-weight:600; font-size: 0.9rem;">← Back to Pantry</button>
+                </div>
+                <div id="recipeGrid" class="inventory-grid"></div>
+            </div>
+        </div>
+    </div>
+    </div>
+    </div>
+    <div id="addItemModal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Add to Pantry</h2>
+                <button onclick="closeModal()" class="close-btn">&times;</button>
+            </div>
+
+            <form id="addItemForm">
+                
+                <div class="form-group" id="searchGroup">
+                    <label>What are you adding?</label>
+                    <input type="text" id="itemSearch" placeholder="Type an ingredient (e.g. Milk)" autocomplete="off">
+                    <div id="autocompleteList" class="autocomplete-items hidden"></div>
+                </div>
+
+                <div id="selectionPreview" class="selected-item-preview">
+                    <img id="previewImage" src="" alt="Item">
+                    <h3 id="previewName">Item Name</h3>
+                    <p id="nutritionLoading" class="loading-text">Fetching nutrition data...</p>
+                    
+                    <div id="existingAlert" class="existing-alert">
+                        <strong>Found in pantry!</strong> Adding to your existing stock.
+                    </div>
+                    <button type="button" onclick="resetSelection()" style="background:none; border:none; color:#667eea; font-size:0.8rem; cursor:pointer; margin-top:5px; text-decoration:underline;">Change Item</button>
+                </div>
+
+                <div class="row">
+                    <div class="form-group" style="flex:1">
+                        <label id="amountLabel">Amount</label>
+                        <input type="number" id="itemAmount" value="1" step="0.1" required>
+                    </div>
+                    <div class="form-group" style="flex:1">
+                        <label>Unit</label>
+                        <select id="itemUnit" required>
+                        </select>
+                    </div>
+                </div>
+
+                <input type="hidden" id="finalName">
+                <input type="hidden" id="finalCategory">
+                <input type="hidden" id="finalExpiry">
+                <input type="hidden" id="finalImage">
+                
+                <input type="hidden" id="finalCal">
+                <input type="hidden" id="finalProtein">
+                <input type="hidden" id="finalCarbs">
+                <input type="hidden" id="finalFat">
+
+                <input type="hidden" id="finalFiber">
+                <input type="hidden" id="finalSugar">
+                <input type="hidden" id="finalSodium">
+                <input type="hidden" id="finalCholesterol">
+                <input type="hidden" id="finalVitA">
+                <input type="hidden" id="finalVitC">
+                <input type="hidden" id="finalVitD">
+                <input type="hidden" id="finalVitB12">
+                <input type="hidden" id="finalCalcium">
+                <input type="hidden" id="finalIron">
+                <input type="hidden" id="finalMagnesium">
+                <input type="hidden" id="finalPotassium">
+                <input type="hidden" id="finalZinc">
+                
+                <input type="hidden" id="existingInventoryId"> 
+                <input type="hidden" id="currentStock">
+
+                <button type="submit" class="btn-primary" id="submitBtn">Add Item</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
